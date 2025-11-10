@@ -23,7 +23,7 @@ const Projects = () => {
         <CardSwap
           cardDistance={60}
           verticalDistance={70}
-          delay={3000}
+          delay={4000}
           pauseOnHover
         >
           {[

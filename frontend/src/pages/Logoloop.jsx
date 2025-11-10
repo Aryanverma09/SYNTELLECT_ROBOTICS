@@ -21,7 +21,7 @@ const Logoloop = () => {
   return (
     <div>
       <div
-        style={{ height: "200px", position: "relative", overflow: "hidden" }}
+        style={{ height: "100px", position: "relative", overflow: "hidden" }}
       >
         <LogoLoop
           logos={techLogos}

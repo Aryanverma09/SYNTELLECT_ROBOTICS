@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import Loader from "../components/Loader.jsx"; // loading animation
 import { Mail, Phone, MapPin } from "lucide-react"; // professional icons
 
 const Contact = () => {
@@ -8,6 +9,8 @@ const Contact = () => {
     lastName: "",
     email: "",
   });
+
+  const [loading, setLoading] = useState(false); // ✅ loader state
 
   // Handle input change
   const handleChange = (e) => {
@@ -25,6 +28,8 @@ const Contact = () => {
       return;
     }
 
+    setLoading(true); // ✅ start loader
+
     try {
       const res = await axios.post("http://localhost:5000/contact", formData);
       console.log(res.data);
@@ -33,18 +38,18 @@ const Contact = () => {
     } catch (error) {
       console.error(error);
       alert("❌ Error submitting form. Please try again!");
+    } finally {
+      setLoading(false); // ✅ stop loader
     }
   };
 
   return (
     <div className="w-full min-h-screen bg-black text-white flex flex-col lg:flex-row justify-center items-center px-8 py-16 gap-10">
       {/* Left Section - Contact Info */}
-      <div className="flex-1 max-w-md space-y-6">
-        <h2 className="text-4xl font-bold mb-4">Get in Touch</h2>
+      <div className="flex-1 max-w-lg space-y-6">
+        <h2 className="text-5xl font-bold mb-4">Let's Engineer <br /> Oneness - Connect with AIKYAM</h2>
         <p className="text-gray-400 leading-relaxed">
-          Have a question, project, or just want to say hello? Reach out to us
-          through the form or directly via the details below. We’d love to hear
-          from you.
+          Thank you for your interest in AIKYAM and our vision of building intelligent, human-aware automation for safer and smarter industries. We're dedicated to developing innovative robotics and AI solutions that empower collaboration between humans and machines.
         </p>
 
         <div className="space-y-4 mt-8">
@@ -56,10 +61,10 @@ const Contact = () => {
             <Phone className="text-gray-400 w-6 h-6" />
             <p className="text-lg">+91 7488629995</p>
           </div>
-          <div className="flex items-center gap-3">
+          {/* <div className="flex items-center gap-3">
             <MapPin className="text-gray-400 w-6 h-6" />
             <p className="text-lg">Lucknow, Uttar Pradesh, India</p>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -107,12 +112,12 @@ const Contact = () => {
             />
           </div>
 
-          {/* Submit Button */}
+          {/* Submit Button with Loader */}
           <button
             type="submit"
-            className="mt-4 bg-white text-black font-semibold py-3 rounded-md hover:bg-gray-200 transition-all duration-300"
+            className="mt-4 bg-white text-black font-semibold py-3 rounded-md hover:bg-gray-200 transition-all duration-300 flex justify-center items-center"
           >
-            Submit
+            {loading ? <Loader /> : "Submit"}
           </button>
         </form>
       </div>

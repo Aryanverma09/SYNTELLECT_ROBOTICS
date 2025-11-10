@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -18,15 +19,16 @@ const Navbar = () => {
       className="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800 shadow-md"
     >
       <div className="flex justify-between items-center px-6 sm:px-10 py-4">
-        <h1
-          className="text-xl sm:text-2xl font-bold cursor-pointer hover:text-gray-300 transition-all"
+        {/* ✅ Logo Section */}
+        <img
+          src="/logo_main.webp" // ✅ Make sure logo is in `public` folder
+          alt="Syntellect Robotics Logo"
+          className="w-40 sm:w-48 cursor-pointer hover:opacity-80 transition-opacity"
           onClick={() => scrollTo("home")}
-        >
-          Syntellect <span className="text-white/60">Robotics</span>
-        </h1>
+        />
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-6">
+        {/* ✅ Desktop Links */}
+        <div className="hidden md:flex items-center gap-6 text-white">
           {["projects", "about", "contact"].map((s) => (
             <span
               key={s}
@@ -38,18 +40,18 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Mobile Toggle */}
+        {/* ✅ Mobile Toggle Button */}
         <button
-          className="md:hidden p-2 rounded-md border border-gray-700 hover:bg-gray-800"
+          className="md:hidden p-2 rounded-md border border-gray-700 hover:bg-gray-800 text-white"
           onClick={() => setOpen(!open)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* ✅ Mobile Menu */}
       {open && (
-        <div className="flex flex-col items-center md:hidden bg-black border-t border-gray-800 py-4 space-y-3">
+        <div className="flex flex-col items-center md:hidden bg-black border-t border-gray-800 py-4 space-y-3 text-white">
           {["projects", "about", "contact"].map((s) => (
             <span
               key={s}

@@ -1,0 +1,40 @@
+/* === Loader (Button-Compatible Version) === */
+.bars-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: 20px; /* fits neatly in button */
+}
+
+.bar {
+  width: 4px;          /* thinner bars for button */
+  height: 18px;         /* proportional height */
+  background: #000;     /* black to match white button background */
+  border-radius: 2px;
+  animation: swing 1.2s infinite ease-in-out;
+  transform-origin: bottom center;
+}
+
+.bar:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.bar:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.bar:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.bar:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes swing {
+  0%, 40%, 100% {
+    transform: scaleY(0.4);
+  }
+  20% {
+    transform: scaleY(1);
+  }
+}

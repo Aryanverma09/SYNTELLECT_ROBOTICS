@@ -18,16 +18,13 @@ const About = () => {
           className="text-3xl sm:text-4xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400"
           style={{ fontFamily: "'Dancing Script', cursive" }}
         >
-          About Us
+          AIKYAM - Oneness Engineered
         </h1>
         <p className="text-gray-400 leading-relaxed text-sm sm:text-base mb-4">
-          At Syntellect Robotics, we integrate Artificial Intelligence with
-          cutting-edge robotics to create intelligent systems that enhance
-          human potential.
+          AIKYAM is more than a brand - it's a philosophy. Derived from the Sanskrit word for oneness, it embodies our belief that true progress lies in harmony between humans, machines, and intelligence.
         </p>
         <p className="text-gray-400 leading-relaxed text-sm sm:text-base">
-          Founded by passionate engineers and AI specialists, we’re redefining
-          what’s possible in automation and robotics innovation.
+          We build the connective tissue of autonomy - linking perception, planning, control, and safety into one coherent system that moves seamlessly from simulation to the real world. From digital twins to deployed fleets, AIKYAM empowers enterprises, startups, and institutes to accelerate robotics innovation without reinventing the stack.
         </p>
       </motion.div>
     </div>
